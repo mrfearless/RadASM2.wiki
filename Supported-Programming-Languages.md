@@ -1,5 +1,3 @@
-# Supported Programming Languages
-
 RadASM supports the use of a number of different programming languages. The actual programming languages aren't included with the RadASM or any of its releases, these have to be downloaded externally elsewhere. The links below should help you locate a particular language.
 
 ## Assemblers
