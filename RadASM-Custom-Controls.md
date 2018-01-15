@@ -108,23 +108,23 @@ ccdefex        CCDEFEX <MYCTRLID,offset szTip,0,offset szCap,offset szName,offse
 
 Additional explanation and coverage of each field used in the `CCDEF` and `CCDEFEX` structures may help with understanding their purpose - using the example above.
 
-**ID** (CCDEF/CCDEFEX) - This is a unique identifier for the custom control. Custom controls should use an value above 65535. In the example we are using a constant MYCTRLID with the value of 70000 to store in the `CCDEF` and `CCDEFEX` structures using the ccdef and ccdefex variables.
+**ID** (`CCDEF`/`CCDEFEX`) - This is a unique identifier for the custom control. Custom controls should use an value above 65535. In the example we are using a constant MYCTRLID with the value of 70000 to store in the `CCDEF` and `CCDEFEX` structures using the ccdef and ccdefex variables.
 
-**lptooltip** (CCDEF/CCDEFEX) - A pointer to a string containing the tooltip to be displayed when the user hovers over the custom control's image button on the toolbox.
+**lptooltip** (`CCDEF`/`CCDEFEX`) - A pointer to a string containing the tooltip to be displayed when the user hovers over the custom control's image button on the toolbox.
 
-**hbmp** (CCDEF/CCDEFEX) - A handle to a bitmap used for the custom controls image button on the toolbox. Typically the bitmap is stored and compiled as a `BITMAP` resource in the custom control, and a call to LoadBitmap (`Invoke LoadBitmap,hInstance,IDB_BMP`) is used inside the `GetDef` and `GetDefEx` functions to obtain the handle and store it in the hbmp field before `GetDef` and `GetDefEx` return the pointer to the CCDEF / CCDEFEX variable.
+**hbmp** (`CCDEF`/`CCDEFEX`) - A handle to a bitmap used for the custom controls image button on the toolbox. Typically the bitmap is stored and compiled as a `BITMAP` resource in the custom control, and a call to LoadBitmap (`Invoke LoadBitmap,hInstance,IDB_BMP`) is used inside the `GetDef` and `GetDefEx` functions to obtain the handle and store it in the hbmp field before `GetDef` and `GetDefEx` return the pointer to the CCDEF / CCDEFEX variable.
 
-**lpcaption** (CCDEF/CCDEFEX) - A pointer to a string containing the text associated with the control. This text is shown as the `Caption` property in the properties list of the control when editing the dialog that uses this custom control. Controls will use this text in different ways: as a title, as some text to display etc.
+**lpcaption** (`CCDEF`/`CCDEFEX`) - A pointer to a string containing the text associated with the control. This text is shown as the `Caption` property in the properties list of the control when editing the dialog that uses this custom control. Controls will use this text in different ways: as a title, as some text to display etc.
 
-**lpname** (CCDEF/CCDEFEX) - A pointer to a string containing the constant text name used to associate the controls id with. Not to be confused with the ID field above, the controls id is used in the resource file. The text representing this id can be used in code to interact with the control. This text is shown as the `(Name)` property in the properties list of the control when editing the dialog that uses this custom control. The text is appended with a numeric for each new control of that type added to a dialog (`IDC_MYCONTROL1` etc). Using the menu option `Tools->Export IDs Equ` this will be exported to a constant equate (`IDC_MYCONTROL1 EQU 1001` for example)
+**lpname** (`CCDEF`/`CCDEFEX`) - A pointer to a string containing the constant text name used to associate the controls id with. Not to be confused with the ID field above, the controls id is used in the resource file. The text representing this id can be used in code to interact with the control. This text is shown as the `(Name)` property in the properties list of the control when editing the dialog that uses this custom control. The text is appended with a numeric for each new control of that type added to a dialog (`IDC_MYCONTROL1` etc). Using the menu option `Tools->Export IDs Equ` this will be exported to a constant equate (`IDC_MYCONTROL1 EQU 1001` for example)
 
-**lpclass** (CCDEF/CCDEFEX) - A pointer to a string containing the class to use when creating the control. The class must be registered before the control can be used by the RadASM IDE or by any program that creates the control either by a call to `CreateWindow`/`CreateWindowEx` or by reference to the class in a dialog when it loads its child resources.
+**lpclass** (`CCDEF`/`CCDEFEX`) - A pointer to a string containing the class to use when creating the control. The class must be registered before the control can be used by the RadASM IDE or by any program that creates the control either by a call to `CreateWindow`/`CreateWindowEx` or by reference to the class in a dialog when it loads its child resources.
 
-**style** (CCDEF/CCDEFEX) - The default windows style flags used when creating the control, typically these will include `WS_VISIBLE` and `WS_CHILD` at least. Any custom flags you have defined with your control can also be included here. Windows reserves the lower 16bit word of dwStyle for use by the user. See [Windows Styles](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632600(v=vs.85).aspx) for more details.
+**style** (`CCDEF`/`CCDEFEX`) - The default windows style flags used when creating the control, typically these will include `WS_VISIBLE` and `WS_CHILD` at least. Any custom flags you have defined with your control can also be included here. Windows reserves the lower 16bit word of dwStyle for use by the user. See [Windows Styles](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632600(v=vs.85).aspx) for more details.
 
-**exstyle** (CCDEF/CCDEFEX) - The default windows extended style flags used when creating the control. Typically this will be 0 unless you have a specific requirement. See [Extended Windows Styles](https://msdn.microsoft.com/en-us/library/windows/desktop/ff700543(v=vs.85).aspx) for more details.
+**exstyle** (`CCDEF`/`CCDEFEX`) - The default windows extended style flags used when creating the control. Typically this will be 0 unless you have a specific requirement. See [Extended Windows Styles](https://msdn.microsoft.com/en-us/library/windows/desktop/ff700543(v=vs.85).aspx) for more details.
 
-**flist1** (CCDEF/CCDEFEX) - A `DWORD` size bitmask that indicates which properties are shown in the properties list of the control when editing the dialog that uses this custom control. **Note**: Only some of the properties are general and can be used by the custom control. These properties are marked with *
+**flist1** (`CCDEF`/`CCDEFEX`) - A `DWORD` size bitmask that indicates which properties are shown in the properties list of the control when editing the dialog that uses this custom control. **Note**: Only some of the properties are general and can be used by the custom control. These properties are marked with *
 
 ```
 Bit Property    Use
@@ -162,7 +162,7 @@ Bit Property    Use
 00  WantCr      -
 ```
 
-**flist2** (CCDEF/CCDEFEX) - A second `DWORD` size bitmask that indicates which properties are shown in the properties list of the control when editing the dialog that uses this custom control. **Note**: Only some of the properties are general and can be used by the custom control. These properties are marked with *
+**flist2** (`CCDEF`/`CCDEFEX`) - A second `DWORD` size bitmask that indicates which properties are shown in the properties list of the control when editing the dialog that uses this custom control. **Note**: Only some of the properties are general and can be used by the custom control. These properties are marked with *
 
 ```
 Bit Property    Use
@@ -200,19 +200,19 @@ Bit Property    Use
 00  DragDrop    -
 ```
 
-**disable** (CCDEF only) - Disable controls child windows. 0=No, 1=Use method 1, 2=Use method 2
+**disable** (`CCDEF` only) - Disable controls child windows. 0=No, 1=Use method 1, 2=Use method 2
 
-**flist3** (CCDEFEX only) - A third `DWORD` size bitmask that indicates which **custom** properties are shown in the properties list of the control when editing the dialog that uses this custom control. Custom properties are defined with the use of the lpproperty and lpmethod fields. See below for details.
+**flist3** (`CCDEFEX` only) - A third `DWORD` size bitmask that indicates which **custom** properties are shown in the properties list of the control when editing the dialog that uses this custom control. Custom properties are defined with the use of the lpproperty and lpmethod fields. See below for details.
 
-**flist4** (CCDEFEX only) - A fourth `DWORD` size bitmask that indicates which **custom** properties are shown in the properties list of the control when editing the dialog that uses this custom control. Custom properties are defined with the use of the lpproperty and lpmethod fields. See below for details.
+**flist4** (`CCDEFEX` only) - A fourth `DWORD` size bitmask that indicates which **custom** properties are shown in the properties list of the control when editing the dialog that uses this custom control. Custom properties are defined with the use of the lpproperty and lpmethod fields. See below for details.
 
-**lpproperty** (CCDEFEX only) - A pointer to a string containing a comma seperated list of custom properties to add to the control which will be shown in the properties list when editing the dialog that uses this control. An example of which is:
+**lpproperty** (`CCDEFEX` only) - A pointer to a string containing a comma seperated list of custom properties to add to the control which will be shown in the properties list when editing the dialog that uses this control. An example of which is:
 
 ```
 szProperty              DB 'TextFontType,TextFontSize,Hand,TextAlign',0 
 ```
 
-**lpmethod** (CCDEFEX only) - A pointer to an array containing information relating to each comma seperated property as defined in the `lpproperty` field. The pointer to the array is defined in the `CCDEFEX` structure using an offset (for example `Offset Methods` where `Methods` is the start of the array and the variable defined in the `.DATA` section). Each array entry contains two `DWORD` values. The first `DWORD` value indicates the type of property: A true/false, or a multiple selection property. The second `DWORD` value is a pointer to another structure - the structure it points to depends on the type of property (defined in the first `DWORD` value), either an array of true/false entries or an array pointing to multiple options.
+**lpmethod** (`CCDEFEX` only) - A pointer to an array containing information relating to each comma seperated property as defined in the `lpproperty` field. The pointer to the array is defined in the `CCDEFEX` structure using an offset (for example `Offset Methods` where `Methods` is the start of the array and the variable defined in the `.DATA` section). Each array entry contains two `DWORD` values. The first `DWORD` value indicates the type of property: A true/false, or a multiple selection property. The second `DWORD` value is a pointer to another structure - the structure it points to depends on the type of property (defined in the first `DWORD` value), either an array of true/false entries or an array pointing to multiple options.
 
 The supported property types are defined as:
 ```
