@@ -2,7 +2,11 @@
 
 Custom controls are dynamic link library files that add additional functionality to RadASM and to programs that make use of them. They can add new types of UI interaction that speeds up development for developers and potentially adds an ease of use quality to programs, for users that use them.
 
-Custom controls can be added to RadASM in two ways: by using the menu `Option->Custom Controls` and browsing for the the appropriate dll file that hosts the controls or by manual editing the `RadASM.ini` file and adding the dll file reference to the `CustCtrl` section. Optionally the number of controls hosted in the dll file can be specified by manually editing the `CustCtrl` entry and appending a comma and the count of the number of controls. Below is an example of a `CustCtrl` entry:
+Custom controls can be added to RadASM in two ways: by using the menu `Option->Custom Controls` and browsing for the the appropriate dll file that hosts the controls
+
+[[images/custctrl_opt.gif]]
+
+or by manual editing the `RadASM.ini` file and adding the dll file reference to the `CustCtrl` section. Optionally the number of controls hosted in the dll file can be specified by manually editing the `CustCtrl` entry and appending a comma and the count of the number of controls. Below is an example of a `CustCtrl` entry:
 
 ```
 [CustCtrl]
