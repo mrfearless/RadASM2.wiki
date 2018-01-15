@@ -1,6 +1,3 @@
-Information on custom development for RadASM addins and custom controls
-
-
 # RadASM Custom Controls
 
 Custom controls can be added to RadASM in two ways: by using the menu `Option->Custom Controls` and browsing for the the appropriate dll file that hosts the controls or by manual editing the `RadASM.ini` file and adding the dll file reference to the `CustCtrl` section. Optionally the number of controls hosted in the dll file can be specified by manually editing the `CustCtrl` entry and appending a comma and the count of the number of controls. Below is an example of a `CustCtrl` entry:
