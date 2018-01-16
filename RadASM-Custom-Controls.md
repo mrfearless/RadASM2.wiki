@@ -66,7 +66,37 @@ DllEntry ENDP
 
 ### Registering The Custom Control Class
 
-The above example shows a call to an `InstallControl` function. The function used to register your control should include code to store the class information for your control in a [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure. The [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure is then used in a call to the [RegisterClassEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633587(v=vs.85).aspx) function. The `lpfnWndProc` field of the [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) has to point to the controls main window procedure, which is where  the main controls functionality is handled along with any required windows events (WM_ messages) and painting of the control.
+The above example shows a call to an `InstallControl` function. It might look something like this example:
+
+```
+InstallControl PROC PUBLIC hInst:HINSTANCE, fGlobal:DWORD
+    LOCAL wc:WNDCLASSEX
+
+    mov wc.cbSize, SIZEOF WNDCLASSEX
+    mov wc.style, CS_HREDRAW or CS_VREDRAW or CS_PARENTDC or CS_DBLCLKS
+    .if fGlobal
+        mov wc.style, CS_HREDRAW or CS_VREDRAW or CS_PARENTDC or CS_DBLCLKS or CS_GLOBALCLASS
+    .endif
+    mov wc.lpfnWndProc, offset MyControlMainProc
+    mov eax, NULL
+    mov wc.cbClsExtra, eax
+    mov wc.hbrBackground, eax
+    mov wc.lpszMenuName, eax
+    mov wc.hIcon, eax
+    mov wc.hIconSm, eax
+    mov wc.cbWndExtra, 4
+    mov eax, hInst
+    mov wc.hInstance, eax
+    mov hInstance, eax
+    mov wc.lpszClassName, offset szMyControlClassName
+    Invoke LoadCursor, NULL, IDC_ARROW
+    mov wc.hCursor, eax
+    Invoke RegisterClassEx, Addr wc
+    ret
+InstallControl ENDP
+```
+
+Whatever the name of the function, the function used to register your control should include code to store the class information for your control in a [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure. The [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure is then used in a call to the [RegisterClassEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633587(v=vs.85).aspx) function. The `lpfnWndProc` field of the [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) has to point to the controls main window procedure, which is where  the main controls functionality is handled along with any required windows events (WM_ messages) and painting of the control.
 
 Once your control's class is registered then the control can be created by referencing the classname in calls to [CreateWindow](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632679(v=vs.85).aspx)/[CreateWindowEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632680(v=vs.85).aspx) or via a dialog creating its child controls from resources that reference the control's classname.
 
