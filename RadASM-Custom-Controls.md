@@ -53,7 +53,39 @@ The `GetDef` function was used by earlier versions of RadASM v1.2.0.5 until RadA
 
 `GetDefEx` has one `DWORD` parameter, which is `nInx`, an index to the control hosted in the dll to fetch information for. `GetDefEx` must return in `eax` a valid pointer to a `CCDEFEX` structure for the specified index (`nInx` parameter) or `0` otherwise.
 
+Typically the `GetDef` and `GetDefEx` functions will look like the following example (for 1 hosted control)
+
+```
+GetDef PROC nInx:DWORD
+    mov eax, nInx
+    .IF !eax
+        Invoke LoadBitmap, hInstance, IDB_BMP ; Load the toolbox bitmap
+        mov ccdef.hbmp, eax ; Save handle of bitmap to ccdef struct
+        lea eax, ccdef ; Return pointer to inited ccdef struct
+    .ELSE
+        xor eax, eax
+    .ENDIF
+    ret
+GetDef ENDP
+
+GetDefEx PROC public nInx:DWORD
+    mov eax, nInx
+    .IF !eax
+        Invoke LoadBitmap, hInstance, IDB_BMP ; Load the toolbox bitmap
+        mov ccdefex.hbmp, eax ; Save handle of bitmap to ccdefex struct
+        lea eax, ccdefex ; Return pointer to inited ccdefex struct
+    .ELSE
+        xor eax, eax
+    .ENDIF
+    ret
+GetDefEx ENDP
+```
+
 ### CCDEF and CCDEFEX structures
+
+The `CCDEF` and `CCDEFEX` structures store information relating to each control hosted in the dll file. The `CCDEF` structure is used with the `GetDef` function and the `CCDEFEX` structure is used with the `GetDefEx` function. Both structures share mostly the same fields with a few exceptions - which are detailed below. 
+
+For a dll file that host multiple controls, additional `CCDEF` and `CCDEFEX` definitions will be required. For best practice the requirement should be for every control hosted, a pair of `CCDEF` and `CCDEFEX` definitions is required.
 
 ```
 ;Used by RadASM 1.2.0.5
