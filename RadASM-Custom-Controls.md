@@ -46,6 +46,26 @@ LIBRARY MyControl
 EXPORTS GetDef
         GetDefEx
 ```
+
+Additionally the dll will require the `DllEntry` function, and in this you should make a call to a function to register your controls class. Here is an example of the `DllEntry` function:
+
+```
+DllEntry PROC PUBLIC hInst:HINSTANCE, reason:DWORD, reserved1:DWORD
+    .IF reason == DLL_PROCESS_ATTACH
+        push hInst
+        pop hInstance
+        Invoke InstallControl, hInst, TRUE
+    .ELSEIF reason == DLL_PROCESS_DETACH
+    .ENDIF
+    mov eax,TRUE
+    ret
+DllEntry ENDP
+```
+
+The above example shows a call to an InstallControl function. The function used to register your control should include code to store the class information for your control in a [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure. The [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure is then used in a call to the [RegisterClassEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633587(v=vs.85).aspx) function. 
+
+Once your control's class is registered then the control can be created by referencing the classname in calls to [CreateWindow](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632679(v=vs.85).aspx)/[CreateWindowEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632680(v=vs.85).aspx) or via a dialog creating its child controls from resources that reference the control's classname.
+
 ### GetDef and GetDefEx functions
 The `GetDef` function was used by earlier versions of RadASM v1.2.0.5 until RadASM v2.1.0.4 when the `GetDefEx` function was introduced to extend the functionality. `GetDef` remains to provide backward compatible support for older custom controls.
 
