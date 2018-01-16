@@ -39,6 +39,8 @@ GetDef    PROTO :DWORD ; nInx
 GetDefEx  PROTO :DWORD ; nInx
 ```
 
+### Exported Functions
+
 If you are developing the custom control using assembly (and using RadASM) you will also need to specify in the definition file the required functions for exporting, for example:
 
 ```
@@ -62,11 +64,13 @@ DllEntry PROC PUBLIC hInst:HINSTANCE, reason:DWORD, reserved1:DWORD
 DllEntry ENDP
 ```
 
-The above example shows a call to an InstallControl function. The function used to register your control should include code to store the class information for your control in a [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure. The [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure is then used in a call to the [RegisterClassEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633587(v=vs.85).aspx) function. 
+### Registering The Custom Control Class
+
+The above example shows a call to an `InstallControl` function. The function used to register your control should include code to store the class information for your control in a [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure. The [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) structure is then used in a call to the [RegisterClassEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633587(v=vs.85).aspx) function. The `lpfnWndProc` field of the [WNDCLASSEX](https://msdn.microsoft.com/en-us/library/windows/desktop/ms633577(v=vs.85).aspx) has to point to the controls main window procedure, which is where  the main controls functionality is handled along with any required windows events (WM_ messages) and painting of the control.
 
 Once your control's class is registered then the control can be created by referencing the classname in calls to [CreateWindow](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632679(v=vs.85).aspx)/[CreateWindowEx](https://msdn.microsoft.com/en-us/library/windows/desktop/ms632680(v=vs.85).aspx) or via a dialog creating its child controls from resources that reference the control's classname.
 
-### GetDef and GetDefEx functions
+## GetDef and GetDefEx functions
 The `GetDef` function was used by earlier versions of RadASM v1.2.0.5 until RadASM v2.1.0.4 when the `GetDefEx` function was introduced to extend the functionality. `GetDef` remains to provide backward compatible support for older custom controls.
 
 `GetDef` has one `DWORD` parameter, which is `nInx`, an index to the control hosted in the dll to fetch information for. `GetDef` must return in `eax` a valid pointer to a `CCDEF` structure for the specified index (`nInx` parameter) or `0` otherwise.
@@ -101,7 +105,7 @@ GetDefEx PROC public nInx:DWORD
 GetDefEx ENDP
 ```
 
-### CCDEF and CCDEFEX structures
+## CCDEF and CCDEFEX structures
 
 The `CCDEF` and `CCDEFEX` structures store information relating to each control hosted in the dll file. The `CCDEF` structure is used with the `GetDef` function and the `CCDEFEX` structure is used with the `GetDefEx` function. Both structures share mostly the same fields with a few exceptions - which are detailed below. 
 
@@ -160,7 +164,7 @@ ccdef          CCDEF <MYCTRLID,offset szTip,0,offset szCap,offset szName,offset 
 ccdefex        CCDEFEX <MYCTRLID,offset szTip,0,offset szCap,offset szName,offset szClass,STYLE,EXSTYLE, 11111110000110000000000101000000b, 00010000000000011000000000000000b,0,0,offset szProperty,offset Methods>
 ```
 
-### CCDEF and CCDEFEX field details
+## CCDEF and CCDEFEX field details
 
 Additional explanation and coverage of each field used in the `CCDEF` and `CCDEFEX` structures may help with understanding their purpose - using the example above.
 
